@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeGuard AI - Cyberpunk Code Review Pipeline</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+</head>
+<body>
+    <div class="scanlines"></div>
+    <div class="flicker"></div>
+    
+    <div class="container">
+        <!-- Header -->
+        <header class="terminal-header">
+            <div class="header-bar">
+                <div class="header-dots">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <div class="header-title">root@codeguard-ai:~# </div>
+                <div class="header-status">
+                    <span class="status-indicator online"></span>
+                    <span>SYSTEM ONLINE</span>
+                </div>
+            </div>
+            <div class="logo-section">
+                <pre class="ascii-art">
+ ██████╗ ██████╗ ██████╗ ███████╗ ██████╗ ██╗   ██╗ █████╗ ██████╗ ██████╗ 
+██╔════╝██╔═══██╗██╔══██╗██╔════╝██╔════╝ ██║   ██║██╔══██╗██╔══██╗██╔══██╗
+██║     ██║   ██║██║  ██║█████╗  ██║  ███╗██║   ██║███████║██████╔╝██║  ██║
+██║     ██║   ██║██║  ██║██╔══╝  ██║   ██║██║   ██║██╔══██║██╔══██╗██║  ██║
+╚██████╗╚██████╔╝██████╔╝███████╗╚██████╔╝╚██████╔╝██║  ██║██║  ██║██████╔╝
+ ╚═════╝ ╚═════╝ ╚═════╝ ╚══════╝ ╚═════╝  ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═════╝ </pre>
+                <p class="tagline">▸ MULTI-AGENT CODE REVIEW PIPELINE ◂</p>
+                <p class="version">v2.5.0 | Powered by MiMo Orbit 100T</p>
+            </div>
+        </header>
+
+        <!-- Agent Status Panel -->
+        <section class="agent-panel">
+            <h2 class="section-title">[ AGENT STATUS ]</h2>
+            <div class="agents-grid">
+                <div class="agent-card" id="agent-security" data-status="idle">
+                    <div class="agent-icon">🔒</div>
+                    <div class="agent-name">SECURITY SCANNER</div>
+                    <div class="agent-model">mimo-v2.5-pro</div>
+                    <div class="agent-status-text">IDLE</div>
+                    <div class="agent-bar"><div class="agent-bar-fill"></div></div>
+                </div>
+                <div class="agent-card" id="agent-performance" data-status="idle">
+                    <div class="agent-icon">⚡</div>
+                    <div class="agent-name">PERFORMANCE ANALYZER</div>
+                    <div class="agent-model">mimo-v2.5-pro</div>
+                    <div class="agent-status-text">IDLE</div>
+                    <div class="agent-bar"><div class="agent-bar-fill"></div></div>
+                </div>
+                <div class="agent-card" id="agent-quality" data-status="idle">
+                    <div class="agent-icon">✅</div>
+                    <div class="agent-name">QUALITY CHECKER</div>
+                    <div class="agent-model">mimo-v2.5-pro</div>
+                    <div class="agent-status-text">IDLE</div>
+                    <div class="agent-bar"><div class="agent-bar-fill"></div></div>
+                </div>
+                <div class="agent-card" id="agent-report" data-status="idle">
+                    <div class="agent-icon">📋</div>
+                    <div class="agent-name">REPORT GENERATOR</div>
+                    <div class="agent-model">mimo-v2.5-pro</div>
+                    <div class="agent-status-text">IDLE</div>
+                    <div class="agent-bar"><div class="agent-bar-fill"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Code Input Section -->
+        <section class="code-section">
+            <h2 class="section-title">[ CODE INPUT ]</h2>
+            <div class="code-input-wrapper">
+                <div class="language-select">
+                    <label>LANGUAGE:</label>
+                    <select id="language">
+                        <option value="javascript">JavaScript</option>
+                        <option value="python">Python</option>
+                        <option value="typescript">TypeScript</option>
+                        <option value="java">Java</option>
+                        <option value="go">Go</option>
+                        <option value="rust">Rust</option>
+                    </select>
+                </div>
+                <div class="code-editor">
+                    <div class="line-numbers" id="lineNumbers">1</div>
+                    <textarea id="codeInput" placeholder="// Paste your code here for analysis...
+// Example: Try clicking 'Load Sample' below
+
+function login(username, password) {
+    const query = `SELECT * FROM users WHERE name='${username}' AND pass='${password}'`;
+    db.query(query, (err, result) => {
+        if (result.length > 0) {
+            document.innerHTML = 'Welcome ' + username;
+            eval(result[0].token);
+            return true;
+        }
+    });
+}" spellcheck="false"></textarea>
+                </div>
+                <div class="code-actions">
+                    <button class="btn btn-sample" onclick="loadSample()">▶ LOAD SAMPLE</button>
+                    <button class="btn btn-clear" onclick="clearCode()">✕ CLEAR</button>
+                    <button class="btn btn-scan" id="scanBtn" onclick="startAnalysis()">⚡ RUN ANALYSIS</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Terminal Output -->
+        <section class="terminal-output" id="terminalOutput">
+            <h2 class="section-title">[ PIPELINE OUTPUT ]</h2>
+            <div class="terminal-body" id="terminalBody">
+                <div class="terminal-line system">[SYSTEM] CodeGuard AI Pipeline initialized</div>
+                <div class="terminal-line system">[SYSTEM] 4 agents ready for deployment</div>
+                <div class="terminal-line system">[SYSTEM] Awaiting code input...</div>
+                <div class="terminal-line cursor">█</div>
+            </div>
+        </section>
+
+        <!-- Report Section -->
+        <section class="report-section" id="reportSection" style="display: none;">
+            <h2 class="section-title">[ ANALYSIS REPORT ]</h2>
+            <div class="report-header">
+                <div class="score-ring" id="overallScore">
+                    <svg viewBox="0 0 120 120">
+                        <circle class="score-bg" cx="60" cy="60" r="54"></circle>
+                        <circle class="score-fill" cx="60" cy="60" r="54" id="scoreCircle"></circle>
+                    </svg>
+                    <div class="score-text" id="scoreValue">--</div>
+                    <div class="score-label">OVERALL</div>
+                </div>
+                <div class="score-breakdown">
+                    <div class="score-item">
+                        <span class="score-cat">SECURITY</span>
+                        <div class="score-bar"><div class="score-bar-fill" id="securityScore"></div></div>
+                        <span class="score-num" id="securityNum">--</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-cat">PERFORMANCE</span>
+                        <div class="score-bar"><div class="score-bar-fill" id="performanceScore"></div></div>
+                        <span class="score-num" id="performanceNum">--</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-cat">QUALITY</span>
+                        <div class="score-bar"><div class="score-bar-fill" id="qualityScore"></div></div>
+                        <span class="score-num" id="qualityNum">--</span>
+                    </div>
+                </div>
+            </div>
+            <div class="report-details" id="reportDetails"></div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="terminal-footer">
+            <div class="footer-line">
+                <span>CodeGuard AI</span>
+                <span>|</span>
+                <span>MiMo Orbit 100T</span>
+                <span>|</span>
+                <span>4 Agents</span>
+                <span>|</span>
+                <span id="currentTime">00:00:00</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
